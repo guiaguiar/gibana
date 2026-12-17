@@ -21,12 +21,13 @@ export function getLastBusinessDayOfMonth(referenceDate: Date = new Date()): Dat
 }
 
 /**
- * Formata uma data como "31 de outubro" (sem ano), em português.
+ * Formata uma data como "26 de fevereiro de 2027", em português.
  */
 export function formatDateExtenso(date: Date): string {
   const formatted = new Intl.DateTimeFormat("pt-BR", {
     day: "numeric",
     month: "long",
+    year: "numeric",
   }).format(date);
 
   return formatted;

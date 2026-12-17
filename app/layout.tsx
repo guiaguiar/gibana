@@ -31,11 +31,11 @@ const distrampler = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Gibana",
+  title: "Relampejo Print Club",
   description:
     "Algo feito à mão para você esperar todo mês. Com carinho, gibana.",
   openGraph: {
-    title: "Gibana - Print Club",
+    title: "Relampejo Print Club",
     description:
       "Algo feito à mão para você esperar todo mês. Com carinho, gibana.",
     type: "website",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gibana - Print Club",
+    title: "Relampejo Print Club",
     description:
       "Algo feito à mão para você esperar todo mês. Com carinho, gibana.",
     images: ["/logo.png"],
