@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import { type StripeProduct, createCheckoutSession } from "@/app/actions/stripe";
-import AccordionItem from "@/app/components/AccordionItem";
 import { getLastBusinessDayOfMonth, formatDateExtenso } from "@/lib/date";
 import { ASSINATURAS_ABERTAS } from "@/lib/site-config";
 
@@ -29,7 +28,6 @@ export default function SubscriptionShowcase({
   const images = product.images && product.images.length > 0 ? product.images : [];
   const [activeImage, setActiveImage] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const title = product.metadata.title || product.name;
   const price = product.price_amount ? product.price_amount / 100 : 0;
@@ -114,11 +112,14 @@ export default function SubscriptionShowcase({
       >
         <motion.div
           variants={fadeUp}
-          className="flex w-full items-center justify-center pb-10 md:pb-16"
+          className="flex flex-col w-full items-center justify-center pb-10 md:pb-16 gap-2"
         >
           <span className="text-2xl font-semibold text-center text-[40px] text-[#99623B]">
             Assinaturas
           </span>
+          <Link href="/edicoes-anteriores" className="text-sm underline text-[#007874]">
+            Ver edições anteriores
+          </Link>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-start">
@@ -162,6 +163,16 @@ export default function SubscriptionShowcase({
                 ))}
               </div>
             )}
+
+            {/* Foto do kit do mês (imagem estática do projeto, não vem da Stripe) */}
+            <div className="relative w-full aspect-[9/16] rounded-[20px] overflow-hidden shadow-lg mt-3">
+              <Image
+                src="/images/kit-do-mes.png"
+                alt="Itens do kit do mês do clube"
+                fill
+                className="object-cover"
+              />
+            </div>
           </motion.div>
 
           {/* Informações e assinatura */}
@@ -246,18 +257,14 @@ export default function SubscriptionShowcase({
               <h4 className="font-semibold text-[#99623B] text-xl mb-2">
                 Dúvidas frequentes
               </h4>
-              <div>
+              <div className="flex flex-col gap-5">
                 {faqItems.map((item, index) => (
-                  <AccordionItem
-                    key={index}
-                    size="sm"
-                    question={item.question}
-                    answer={item.answer}
-                    isOpen={openFaq === index}
-                    onToggle={() =>
-                      setOpenFaq(openFaq === index ? null : index)
-                    }
-                  />
+                  <div key={index}>
+                    <h5 className="font-medium text-base md:text-lg text-brown mb-1">
+                      {item.question}
+                    </h5>
+                    <div className="text-gray-700">{item.answer}</div>
+                  </div>
                 ))}
               </div>
             </div>
@@ -268,21 +275,6 @@ export default function SubscriptionShowcase({
             </p>
           </motion.div>
         </div>
-
-        {/* Foto do kit do mês (imagem estática do projeto, não vem da Stripe) */}
-        <motion.div
-          variants={fadeUp}
-          className="flex justify-center pt-14 md:pt-20"
-        >
-          <div className="relative w-full max-w-[480px] aspect-[9/16] rounded-[20px] overflow-hidden shadow-lg">
-            <Image
-              src="/images/musings-print-club-post.png"
-              alt="Itens do kit do mês do clube"
-              fill
-              className="object-cover"
-            />
-          </div>
-        </motion.div>
       </motion.div>
     </div>
   );

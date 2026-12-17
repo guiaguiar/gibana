@@ -91,7 +91,7 @@ const PresentationSection = () => {
             className="order-2 max-w-[416px] min-[1045px]:order-1 relative w-full min-w-0 min-h-[496px] rounded-3xl overflow-hidden min-[1045px]:w-[416px] min-[1045px]:min-w-[416px] min-[1045px]:min-h-[496px]"
           >
             <Image
-              src="/selfie.png"
+              src="/selfie.jpg"
               alt="selfie"
               fill
               className="object-cover object-center"
