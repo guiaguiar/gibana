@@ -19,7 +19,8 @@ export default function TypewriterText({
 }: TypewriterTextProps) {
   const [displayedText, setDisplayedText] = useState("");
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isStarted, setIsStarted] = useState(false);
+  // Sem atraso, a animação já começa iniciada (evita setState dentro do efeito).
+  const [isStarted, setIsStarted] = useState(delay <= 0);
   const hasCompletedRef = useRef(false);
 
   useEffect(() => {
@@ -29,10 +30,6 @@ export default function TypewriterText({
         setIsStarted(true);
       }, delay);
       return () => clearTimeout(delayTimer);
-    }
-
-    if (!isStarted) {
-      setIsStarted(true);
     }
 
     // Start typing animation

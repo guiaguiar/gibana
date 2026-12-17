@@ -7,7 +7,7 @@ function getSecretKey() {
   return new TextEncoder().encode(process.env.JWT_SECRET || "");
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // A própria página de login não deve ser protegida (senão ninguém consegue logar)
