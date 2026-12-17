@@ -110,8 +110,11 @@ const PresentationSection = () => {
         viewport={{ once: true, amount: 0.2 }}
         className="flex min-[1236px]:gap-0 gap-[120px] flex-col min-[1236px]:flex-row items-center justify-between md:p-[54px] p-[16px] max-w-[1480px] w-full relative pt-8"
       >
-        <span className="text-[16px] min-[1236px]:text-[20px] font-josefin-sans text-[#4B575E]">
-          © 2026 gibana. todos os direitos reservados.
+        <span
+          className="text-[16px] min-[1236px]:text-[20px] font-josefin-sans text-[#4B575E]"
+          suppressHydrationWarning
+        >
+          © {new Date().getFullYear()} gibana. todos os direitos reservados.
         </span>
 
         <Image

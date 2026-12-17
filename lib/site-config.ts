@@ -10,6 +10,12 @@
 export const ASSINATURAS_ABERTAS = false;
 
 /**
+ * Último dia do mês para assinar e entrar no envio daquele mês.
+ * Quem assina depois disso entra no envio do mês seguinte.
+ */
+export const DIA_FECHAMENTO_ASSINATURAS = 20;
+
+/**
  * Links de contato exibidos no rodapé. Só são renderizados quando têm valor.
  */
 export const INSTAGRAM_URL = "https://www.instagram.com/gibana.maximo";

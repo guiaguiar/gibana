@@ -1,3 +1,5 @@
+import { DIA_FECHAMENTO_ASSINATURAS } from "@/lib/site-config";
+
 /**
  * Retorna o último dia útil (não sábado/domingo) do mês da data de referência.
  * Não considera feriados nacionais, só fins de semana.
@@ -18,6 +20,37 @@ export function getLastBusinessDayOfMonth(referenceDate: Date = new Date()): Dat
   }
 
   return lastDay;
+}
+
+/**
+ * Data de hoje no horário de Brasília (meia-noite), independente do fuso do
+ * servidor (a Vercel roda em UTC).
+ */
+export function getTodayInSaoPaulo(now: Date = new Date()): Date {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Sao_Paulo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(now);
+
+  const get = (type: string) =>
+    Number(parts.find((part) => part.type === type)?.value);
+
+  return new Date(get("year"), get("month") - 1, get("day"));
+}
+
+/**
+ * Próxima data de envio: até o dia de fechamento, o último dia útil deste mês;
+ * depois dele, o último dia útil do mês seguinte.
+ */
+export function getNextShipmentDate(today: Date = getTodayInSaoPaulo()): Date {
+  const reference =
+    today.getDate() > DIA_FECHAMENTO_ASSINATURAS
+      ? new Date(today.getFullYear(), today.getMonth() + 1, 1)
+      : today;
+
+  return getLastBusinessDayOfMonth(reference);
 }
 
 /**

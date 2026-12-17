@@ -13,11 +13,11 @@ export default function ExplanationCard() {
 
   const faqItems = [
     {
-      question: "O que é um Print Club?",
+      question: "O que é o clube?",
       answer: (
         <>
           <p>
-            Print Club é um clube de assinatura mensal, onde você recebe todos
+            É um clube de assinatura mensal, onde você recebe todos
             os meses uma carta por correio com o print A5 de uma arte.
           </p>
           <p>

@@ -5,8 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import { type StripeProduct, createCheckoutSession } from "@/app/actions/stripe";
-import { getLastBusinessDayOfMonth, formatDateExtenso } from "@/lib/date";
-import { ASSINATURAS_ABERTAS } from "@/lib/site-config";
+import { getNextShipmentDate, formatDateExtenso } from "@/lib/date";
+import {
+  ASSINATURAS_ABERTAS,
+  DIA_FECHAMENTO_ASSINATURAS,
+} from "@/lib/site-config";
 
 interface SubscriptionShowcaseProps {
   product: StripeProduct;
@@ -35,7 +38,7 @@ export default function SubscriptionShowcase({
     style: "currency",
     currency: "BRL",
   }).format(price);
-  const nextShipmentDate = formatDateExtenso(getLastBusinessDayOfMonth());
+  const nextShipmentDate = formatDateExtenso(getNextShipmentDate());
 
   const handleSubscribe = async () => {
     if (!product.default_price) {
@@ -78,8 +81,9 @@ export default function SubscriptionShowcase({
       answer: (
         <p>
           A inscrição pode ser feita em qualquer data. Apenas lembrando, se
-          você se inscrever a partir do dia 26, vai receber o club do mês
-          seguinte, pois as inscrições já encerraram.
+          você se inscrever a partir do dia {DIA_FECHAMENTO_ASSINATURAS + 1},
+          vai receber o clube do mês seguinte, pois as inscrições já
+          encerraram.
         </p>
       ),
     },
@@ -187,14 +191,17 @@ export default function SubscriptionShowcase({
               </span>
             </div>
 
-            <div className="flex flex-col">
-              <span className="font-thin text-[#4B575E]">
-                Próxima data de envio:{" "}
-              </span>
-              <span className="font-medium text-[#99623B] text-2xl">
-                {nextShipmentDate}
-              </span>
-            </div>
+            {/* Com as assinaturas fechadas, não mostra data de envio. */}
+            {ASSINATURAS_ABERTAS && (
+              <div className="flex flex-col">
+                <span className="font-thin text-[#4B575E]">
+                  Próxima data de envio:{" "}
+                </span>
+                <span className="font-medium text-[#99623B] text-2xl">
+                  {nextShipmentDate}
+                </span>
+              </div>
+            )}
 
             {ASSINATURAS_ABERTAS ? (
               <button
@@ -228,7 +235,8 @@ export default function SubscriptionShowcase({
               </p>
 
               <p>
-                Assine até o dia 20. O envio sai no último dia útil do mês.
+                Assine até o dia {DIA_FECHAMENTO_ASSINATURAS}. O envio sai no
+                último dia útil do mês.
               </p>
 
               <div>
