@@ -3,7 +3,7 @@
  */
 
 /**
- * Liga/desliga o botão "Assinar".
+ * Liga/desliga o botão "Assinar" e os botões "Comprar" das edições anteriores.
  * Deixe `false` até o lançamento (1º de fevereiro de 2027) e troque para
  * `true` manualmente no dia da abertura.
  */
