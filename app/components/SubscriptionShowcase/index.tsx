@@ -7,6 +7,7 @@ import { motion, type Variants } from "framer-motion";
 import { type StripeProduct, createCheckoutSession } from "@/app/actions/stripe";
 import AccordionItem from "@/app/components/AccordionItem";
 import { getLastBusinessDayOfMonth, formatDateExtenso } from "@/lib/date";
+import { ASSINATURAS_ABERTAS } from "@/lib/site-config";
 
 interface SubscriptionShowcaseProps {
   product: StripeProduct;
@@ -32,6 +33,10 @@ export default function SubscriptionShowcase({
 
   const title = product.metadata.title || product.name;
   const price = product.price_amount ? product.price_amount / 100 : 0;
+  const formattedPrice = new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  }).format(price);
   const nextShipmentDate = formatDateExtenso(getLastBusinessDayOfMonth());
 
   const handleSubscribe = async () => {
@@ -166,27 +171,42 @@ export default function SubscriptionShowcase({
                 {title}
               </h3>
               <span className="block text-[40px] font-normal mt-2">
-                R${price}
+                {formattedPrice}
                 <span className="text-[18px]">/mês</span>
               </span>
             </div>
 
             <div className="flex flex-col">
               <span className="font-thin text-[#4B575E]">
-                Próxima data de envio:
+                Próxima data de envio:{" "}
               </span>
               <span className="font-medium text-[#99623B] text-2xl">
                 {nextShipmentDate}
               </span>
             </div>
 
-            <button
-              onClick={handleSubscribe}
-              disabled={isLoading || !product.default_price}
-              className="cursor-pointer w-full py-3 px-4 bg-[#007874] text-white font-medium rounded-lg hover:bg-teal-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {isLoading ? "Carregando..." : "Assinar"}
-            </button>
+            {ASSINATURAS_ABERTAS ? (
+              <button
+                onClick={handleSubscribe}
+                disabled={isLoading || !product.default_price}
+                className="cursor-pointer w-full py-3 px-4 bg-[#007874] text-white font-medium rounded-lg hover:bg-teal-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isLoading ? "Carregando..." : "Assinar"}
+              </button>
+            ) : (
+              <div className="flex flex-col gap-2">
+                <button
+                  type="button"
+                  disabled
+                  className="w-full py-3 px-4 bg-[#007874] text-white font-medium rounded-lg opacity-50 cursor-not-allowed"
+                >
+                  Em breve
+                </button>
+                <span className="text-center text-[#4B575E]">
+                  Assinaturas abrem em 1º de fevereiro
+                </span>
+              </div>
+            )}
 
             <div className="h-px w-full bg-[#9EA9B0]/40" />
 
@@ -196,17 +216,19 @@ export default function SubscriptionShowcase({
                 &lt;3
               </p>
 
-              <p>As inscrições encerram no dia 25 de cada mês.</p>
+              <p>
+                Assine até o dia 20. O envio sai no último dia útil do mês.
+              </p>
 
               <div>
                 <h4 className="font-semibold text-[#99623B] mb-2">
                   O que vem na carta?
                 </h4>
                 <ul className="list-disc list-inside space-y-1">
-                  <li>Uma impressão de uma pintura à óleo autoral</li>
+                  <li>Uma impressão de uma pintura a óleo autoral</li>
                   <li>Adesivos/cartela com o tema do mês</li>
                   <li>Uma carta</li>
-                  <li>Novos itens conforme o crescimento do club</li>
+                  <li>Novos itens conforme o crescimento do clube</li>
                 </ul>
               </div>
 
@@ -255,7 +277,7 @@ export default function SubscriptionShowcase({
           <div className="relative w-full max-w-[480px] aspect-[9/16] rounded-[20px] overflow-hidden shadow-lg">
             <Image
               src="/images/musings-print-club-post.png"
-              alt="Itens do kit do mês do Print Club"
+              alt="Itens do kit do mês do clube"
               fill
               className="object-cover"
             />

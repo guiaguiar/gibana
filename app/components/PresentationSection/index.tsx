@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import IconButton from "../IconButton";
 import logo from "@/public/logo.png";
+import { INSTAGRAM_URL, CONTACT_EMAIL } from "@/lib/site-config";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -122,9 +123,31 @@ const PresentationSection = () => {
           priority
         />
 
-        <span className="text-[16px] min-[1236px]:text-[20px] font-josefin-sans text-[#4B575E]">
-          obrigada pela visita!
-        </span>
+        <div className="flex flex-col items-center min-[1236px]:items-end gap-1">
+          <span className="text-[16px] min-[1236px]:text-[20px] font-josefin-sans text-[#4B575E]">
+            obrigada pela visita!
+          </span>
+          {(INSTAGRAM_URL || CONTACT_EMAIL) && (
+            <div className="flex items-center gap-3 text-[14px] font-josefin-sans text-[#4B575E]/80">
+              {INSTAGRAM_URL && (
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline"
+                >
+                  instagram
+                </a>
+              )}
+              {INSTAGRAM_URL && CONTACT_EMAIL && <span aria-hidden>·</span>}
+              {CONTACT_EMAIL && (
+                <a href={`mailto:${CONTACT_EMAIL}`} className="hover:underline">
+                  e-mail
+                </a>
+              )}
+            </div>
+          )}
+        </div>
       </motion.div>
     </div>
   );

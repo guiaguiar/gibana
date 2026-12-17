@@ -3,6 +3,7 @@ import ExplanationCard from "./components/ExplanationCard";
 import SubscriptionShowcase from "./components/SubscriptionShowcase";
 import PresentationSection from "./components/PresentationSection";
 import Hero from "./components/Hero";
+import { ASSINATURAS_ABERTAS } from "@/lib/site-config";
 
 export const revalidate = 3600;
 
@@ -12,12 +13,18 @@ export default async function Home() {
     (p) => p.metadata.type === "single",
   );
 
+  // Com as assinaturas fechadas, o price ID do Stripe não vai para o HTML.
+  const showcaseProduct =
+    subscriptionProduct && !ASSINATURAS_ABERTAS
+      ? { ...subscriptionProduct, default_price: null }
+      : subscriptionProduct;
+
   return (
     <div className="h-full">
       <Hero />
 
-      {subscriptionProduct && (
-        <SubscriptionShowcase product={subscriptionProduct} />
+      {showcaseProduct && (
+        <SubscriptionShowcase product={showcaseProduct} />
       )}
 
       <ExplanationCard />

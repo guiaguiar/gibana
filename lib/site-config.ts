@@ -1,0 +1,16 @@
+/**
+ * Configurações manuais do site.
+ */
+
+/**
+ * Liga/desliga o botão "Assinar".
+ * Deixe `false` até o lançamento (1º de fevereiro de 2027) e troque para
+ * `true` manualmente no dia da abertura.
+ */
+export const ASSINATURAS_ABERTAS = false;
+
+/**
+ * Links de contato exibidos no rodapé. Só são renderizados quando têm valor.
+ */
+export const INSTAGRAM_URL = "https://www.instagram.com/gibana.maximo";
+export const CONTACT_EMAIL = "gibana.maximo@gmail.com";
